@@ -31,10 +31,9 @@ if [[ ! -f /swapfile ]]; then
 fi
 swapon --all
 
-# theadoc.de redirects; deploy/install.sh adds the workshop and exercise hosts.
+# deploy/install.sh adds the workshop and exercise hosts in /etc/caddy/sites.
 install -d -m 0755 /etc/caddy/sites
 install -m 0644 Caddyfile /etc/caddy/Caddyfile
-install -m 0644 theadoc.caddy /etc/caddy/sites/theadoc.caddy
 caddy validate --adapter caddyfile --config /etc/caddy/Caddyfile
 systemctl enable --now caddy
 systemctl reload caddy

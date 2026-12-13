@@ -4,9 +4,11 @@ theadoc runs alone on one Hetzner Cloud VPS in Germany: x86 (CX or CPX line), 2 
 
 | Host | Serves |
 | --- | --- |
-| `schule.theadoc.de` | teacher workshop and MCP |
+| `theadoc.de` | teacher workshop and MCP |
 | `uebung.theadoc.de` | exercises shared with students |
-| `theadoc.de`, `www.theadoc.de` | redirects: the start page to the workshop, anything else to www.samlearns.org, the learning app that was here before |
+| `www.theadoc.de`, `schule.theadoc.de` | redirect to `theadoc.de` |
+
+Activity addresses of the learning app that was on `theadoc.de` before redirect to www.samlearns.org. `deploy/install.sh` writes all of this to `/etc/caddy/sites/theadoc.caddy`. Exercises need their own host, so published exercise code never runs on the origin of the teachers' session.
 
 The Hetzner Cloud Firewall allows inbound TCP 22, 80 and 443, UDP 443 (HTTP/3) and ICMP. Outbound is open. SSH accepts keys only.
 
@@ -18,7 +20,7 @@ DNS for `theadoc.de` is a Hetzner zone. [theadoc.de.zone](theadoc.de.zone) holds
 mise run host        # or: bash host/host.sh root@theadoc.de
 ```
 
-`server/setup.sh` runs as root and can run again. It upgrades packages, installs current Caddy, turns on daily security updates (with a reboot at 03:00 when a kernel update needs one), adds a 2 GB swap file, installs the main `Caddyfile` and the `theadoc.de` redirects, and installs `theadoc-backup` with a timer at 02:30. Then run `mise run deploy`. Caddy gets certificates from Let's Encrypt once DNS points at the server.
+`server/setup.sh` runs as root and can run again. It upgrades packages, installs current Caddy, turns on daily security updates (with a reboot at 03:00 when a kernel update needs one), adds a 2 GB swap file, installs the main `Caddyfile`, and installs `theadoc-backup` with a timer at 02:30. Then run `mise run deploy`. Caddy gets certificates from Let's Encrypt once DNS points at the server.
 
 ## Backups
 

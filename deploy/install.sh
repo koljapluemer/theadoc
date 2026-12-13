@@ -136,10 +136,43 @@ systemctl restart schule-theadoc
 curl --fail --silent --show-error --retry 5 --retry-connrefused http://127.0.0.1:3000/workshop >/dev/null
 find /opt/schule-theadoc -maxdepth 1 -name 'chrome-*' ! -path "$chrome_dir" -exec rm -rf {} +
 
-cat >/etc/caddy/sites/schule.caddy <<CADDY
+# Until 2026-12-13 theadoc.de was the learning app that is now samlearns.org.
+# Its addresses lead there, and /sw.js removes its service worker from
+# browsers that still have it, so it cannot cache the workshop.
+slugs="learn tags datasets brain-atlas city-map flags-practice history-map matrix-multiplication \
+minimal-pairs-practice photo-reading region-sketch rounding tatoeba-reading tprboard \
+typing-practice wave-reading world-map"
+moved=
+for slug in $slugs; do moved+=" /$slug /$slug/*"; done
+
+rm -f /etc/caddy/sites/schule.caddy
+cat >/etc/caddy/sites/theadoc.caddy <<CADDY
+www.$teacher_host, schule.$teacher_host {
+    redir https://$teacher_host{uri} permanent
+}
+
 $teacher_host {
     encode zstd gzip
-    reverse_proxy 127.0.0.1:3000
+
+    @moved path$moved
+    redir @moved https://www.samlearns.org{uri} temporary
+
+    handle /sw.js {
+        header Content-Type text/javascript
+        header Cache-Control no-store
+        respond <<JS
+            self.addEventListener('install', () => self.skipWaiting());
+            self.addEventListener('activate', event => event.waitUntil((async () => {
+              for (const name of await caches.keys()) await caches.delete(name);
+              await self.registration.unregister();
+              for (const client of await self.clients.matchAll({ type: 'window' })) client.navigate(client.url);
+            })()));
+            JS 200
+    }
+
+    handle {
+        reverse_proxy 127.0.0.1:3000
+    }
 }
 
 $lesson_host {

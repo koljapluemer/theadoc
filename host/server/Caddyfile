@@ -1,2 +1,2 @@
-# Installed by host/server/setup.sh. deploy/install.sh adds sites/schule.caddy.
+# Installed by host/server/setup.sh. deploy/install.sh adds sites/theadoc.caddy.
 import /etc/caddy/sites/*.caddy
