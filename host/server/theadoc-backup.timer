@@ -1,0 +1,9 @@
+[Unit]
+Description=Nightly theadoc database snapshots
+
+[Timer]
+OnCalendar=*-*-* 02:30
+Persistent=true
+
+[Install]
+WantedBy=timers.target

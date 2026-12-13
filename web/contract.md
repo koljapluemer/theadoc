@@ -1,4 +1,4 @@
-# Interaktive Übungen für schule.theadoc
+# Interaktive Übungen für theadoc
 
 Schreibe Arbeitsanweisungen, Beschriftungen und Rückmeldungen auf Deutsch. Die Lehrkraft beschreibt Thema, Zielgruppe und Aufgabe im Chat; ältere Entwürfe enthalten dazu einen Auftrag in `open_draft`. Arbeite mit den MCP-Dateiwerkzeugen und rufe anschließend `preview` auf. Die Lehrkraft sieht die Vorschau im Workshop und entscheidet, wann sie veröffentlicht.
 

@@ -455,7 +455,7 @@ async fn rpc(State(app): State<App>, Bearer(owner): Bearer, body: Bytes) -> Resp
             };
             json!({
                 "protocolVersion": protocol, "capabilities": {"tools": {}, "resources": {}},
-                "serverInfo": {"name": "schule.theadoc", "version": env!("CARGO_PKG_VERSION")},
+                "serverInfo": {"name": "theadoc", "version": env!("CARGO_PKG_VERSION")},
                 "instructions": INSTRUCTIONS
             })
         }

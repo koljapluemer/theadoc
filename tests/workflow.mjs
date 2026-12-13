@@ -430,7 +430,7 @@ addEventListener("message", async event => {
     await response(workshop.request.put(endpoint + "/placements", { headers: origin, data: { placements: [{ entry: "unknown" }] } }), 400);
     await response(workshop.request.put(endpoint + "/placements", { headers: origin, data: { placements: [{ entry, relevance: 4 }] } }), 400);
     const listing = async () => (await (await response(workshop.request.post(endpoint + "/catalog", {
-      headers: origin, data: { version, byline: "schule.theadoc", consent: true },
+      headers: origin, data: { version, byline: "theadoc", consent: true },
     }), 200)).json()).id;
     const id = await listing();
     const url = teacher + "/catalog/" + id;
@@ -453,7 +453,7 @@ addEventListener("message", async event => {
     }), 409);
     await otherWorkshop.reload();
     await otherWorkshop.getByRole("button", { name: "In meine Werkstatt übernehmen" }).click();
-    await otherWorkshop.getByText("Übernommen von schule.theadoc").waitFor();
+    await otherWorkshop.getByText("Übernommen von theadoc").waitFor();
     await ready(otherWorkshop);
     await otherWorkshop.getByRole("button", { name: "Veröffentlichen", exact: true }).click();
     const link = otherWorkshop.getByRole("link", { name: "Übung öffnen" });

@@ -1,5 +1,5 @@
 [tasks.setup]
-description = "Build schule.theadoc and its Rust dependencies"
+description = "Build theadoc and its Rust dependencies"
 run = "npm ci && cargo build --locked"
 
 [tasks.dev]
@@ -7,7 +7,7 @@ description = "Start the local service: `dev notunnel` on localhost, `dev tunnel
 run = "dev/run.sh"
 
 [tasks.deploy]
-description = "Build schule and deploy it to schule.theadoc.de and uebung.theadoc.de (DEPLOY_TARGET overrides root@theadoc.de)"
+description = "Build theadoc and deploy it to schule.theadoc.de and uebung.theadoc.de (DEPLOY_TARGET overrides root@theadoc.de)"
 run = [
   'test -z "$(git status --porcelain)" || { echo "Uncommitted changes: commit or stash them before deploying." >&2; exit 1; }',
   'bash deploy/deploy.sh "${DEPLOY_TARGET:-root@theadoc.de}" schule.theadoc.de uebung.theadoc.de',
@@ -16,3 +16,11 @@ run = [
 [tasks.explore]
 description = "Let an agent research curriculum entries and build exercise drafts over MCP (see explore/README.md)"
 run = "explore/run.sh"
+
+[tasks.host]
+description = "Prepare the server or update its base setup (DEPLOY_TARGET overrides root@theadoc.de)"
+run = 'bash host/host.sh "${DEPLOY_TARGET:-root@theadoc.de}"'
+
+[tasks.backups]
+description = "Copy the server's backups to ~/theadoc-backups (DEPLOY_TARGET overrides root@theadoc.de)"
+run = 'bash host/pull-backups.sh "${DEPLOY_TARGET:-root@theadoc.de}"'

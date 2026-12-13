@@ -1,5 +1,5 @@
 {
-  "name": "schule.theadoc",
+  "name": "theadoc",
   "private": true,
   "scripts": {
     "check": "tsc -p tsconfig.json",

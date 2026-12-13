@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build a release binary for Linux and install it on a VPS prepared by theadoc-infra.
+# Build a release binary for Linux and install it on a VPS prepared by host/host.sh.
 # Run from anywhere on a machine with Docker or Podman.
 set -euo pipefail
 

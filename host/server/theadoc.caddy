@@ -1,0 +1,6 @@
+# theadoc.de itself leads to the workshop. Other addresses there belonged to
+# the learning app that is now samlearns.org.
+www.theadoc.de, theadoc.de {
+    redir / https://schule.theadoc.de/ temporary
+    redir https://www.samlearns.org{uri} temporary
+}

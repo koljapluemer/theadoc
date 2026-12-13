@@ -1,5 +1,5 @@
 import { render } from "preact";
-import wordmark from "../../vendor/theadoc-brand/theadoc-schule.svg";
+import wordmark from "../../brand/out/theadoc.svg";
 import { DraftView } from "./draft";
 import { CurriculumBrowser } from "./curriculum-browser";
 import { Settings } from "./settings";

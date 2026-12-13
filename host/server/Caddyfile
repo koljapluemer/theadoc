@@ -1,0 +1,2 @@
+# Installed by host/server/setup.sh. deploy/install.sh adds sites/schule.caddy.
+import /etc/caddy/sites/*.caddy

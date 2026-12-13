@@ -1,0 +1,11 @@
+$ORIGIN theadoc.de.
+$TTL 300
+
+@       IN A     2.31.246.145
+@       IN AAAA  2a01:4f8:c01e:28fd::1
+www     IN A     2.31.246.145
+www     IN AAAA  2a01:4f8:c01e:28fd::1
+schule  IN A     2.31.246.145
+schule  IN AAAA  2a01:4f8:c01e:28fd::1
+uebung  IN A     2.31.246.145
+uebung  IN AAAA  2a01:4f8:c01e:28fd::1

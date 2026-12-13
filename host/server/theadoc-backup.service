@@ -1,0 +1,6 @@
+[Unit]
+Description=Snapshot the theadoc service databases
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/theadoc-backup

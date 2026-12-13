@@ -142,7 +142,7 @@ macro_rules! demo {
 }
 const DEMOS: [(&str, [(&str, &str); 4]); 3] =
     [demo!("runden"), demo!("brueche"), demo!("symmetrie")];
-const DEMO_BYLINE: &str = "schule.theadoc";
+const DEMO_BYLINE: &str = "theadoc";
 
 #[derive(Deserialize)]
 struct Demo {

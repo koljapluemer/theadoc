@@ -1,4 +1,4 @@
-You are developing interactive exercises for schule.theadoc on your own; no teacher is in this chat. Work through the stages below for one curriculum entry and record everything in the notes file. Write the notes in English; write everything students see in German.
+You are developing interactive exercises for theadoc on your own; no teacher is in this chat. Work through the stages below for one curriculum entry and record everything in the notes file. Write the notes in English; write everything students see in German.
 
 - Curriculum: {{CURRICULUM}}
 - Entry: {{ENTRY}}

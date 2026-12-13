@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run as root on a VPS prepared by theadoc-infra. deploy/deploy.sh copies this
+# Run as root on a VPS prepared by host/host.sh. deploy/deploy.sh copies this
 # script and the binary over and calls it.
 set -euo pipefail
 
@@ -10,7 +10,7 @@ lesson_host=${3:?$usage}
 host_pattern='^[a-zA-Z0-9][a-zA-Z0-9.-]*\.[a-zA-Z]{2,}$'
 [[ $teacher_host =~ $host_pattern && $lesson_host =~ $host_pattern ]]
 [[ $teacher_host != "$lesson_host" ]]
-[[ -d /etc/caddy/sites ]] || { echo "Prepare the host with theadoc-infra first." >&2; exit 1; }
+[[ -d /etc/caddy/sites ]] || { echo "Prepare the host with host/host.sh first." >&2; exit 1; }
 
 # A static user lets operators run the account command against the same database.
 id schule-theadoc >/dev/null 2>&1 ||
@@ -79,7 +79,7 @@ chmod 0644 /etc/schule-theadoc.env
 
 cat >/etc/systemd/system/schule-theadoc.service <<'UNIT'
 [Unit]
-Description=schule.theadoc workshop and lesson service
+Description=theadoc workshop and lesson service
 After=network.target
 
 [Service]

@@ -1,8 +1,10 @@
-# schule.theadoc
+# theadoc
 
 Teachers describe an exercise in the workshop and have a web agent create the project files over MCP. They check the preview and share a link. Students open the link directly. Answers and progress stay on the device.
 
 The interface and the generated exercises are German. Code and documentation are English.
+
+Until 2026-12-13 this was `theadoc/schule.theadoc`, one of several theadoc repositories. It now stands alone and is the only project named theadoc. Binary, system user and paths keep the name `schule-theadoc`.
 
 ## Run locally
 
@@ -74,7 +76,7 @@ Over HTTPS the session cookie is named `__Host-thia_session`, so other subdomain
 
 ### Server
 
-The service runs on the VPS that theadoc-infra prepares, next to theadoc and Olymp: the workshop at `https://schule.theadoc.de`, exercises at `https://uebung.theadoc.de`. To deploy, run this on a machine with Docker or Podman:
+The service runs alone on a VPS prepared with [host/](host/README.md): the workshop at `https://schule.theadoc.de`, exercises at `https://uebung.theadoc.de`. To deploy, run this on a machine with Docker or Podman:
 
 ```sh
 mise run deploy      # or: bash deploy/deploy.sh root@theadoc.de schule.theadoc.de uebung.theadoc.de
@@ -82,7 +84,7 @@ mise run deploy      # or: bash deploy/deploy.sh root@theadoc.de schule.theadoc.
 
 The mise task refuses to deploy a checkout with uncommitted changes.
 
-The script installs the npm packages in a `node:24-bookworm` container and builds the binary in a `rust:1.91.1-bookworm` container; the VPS compiles nothing. It copies the binary over SSH and runs `deploy/install.sh`, which installs the systemd service `schule-theadoc` with its own system user and settings in `/etc/schule-theadoc.env`. The database is `/var/lib/schule-theadoc/schule.sqlite3`, and theadoc-infra snapshots it nightly. The script also downloads a pinned Chrome Headless Shell to `/opt/schule-theadoc` and grants it, through an AppArmor profile, the user namespaces its sandbox needs on Ubuntu 24.04 and newer. Caddy gets `/etc/caddy/sites/schule.caddy`. On the VPS, `schule-invite` prints a sign-up link for a teacher, and `schule-teacher teacher@example.org` creates an account directly.
+The script installs the npm packages in a `node:24-bookworm` container and builds the binary in a `rust:1.91.1-bookworm` container; the VPS compiles nothing. It copies the binary over SSH and runs `deploy/install.sh`, which installs the systemd service `schule-theadoc` with its own system user and settings in `/etc/schule-theadoc.env`. The database is `/var/lib/schule-theadoc/schule.sqlite3`, and a timer snapshots it nightly. The script also downloads a pinned Chrome Headless Shell to `/opt/schule-theadoc` and grants it, through an AppArmor profile, the user namespaces its sandbox needs on Ubuntu 24.04 and newer. Caddy gets `/etc/caddy/sites/schule.caddy`. On the VPS, `schule-invite` prints a sign-up link for a teacher, and `schule-teacher teacher@example.org` creates an account directly.
 
 ## Tests
 
@@ -119,4 +121,4 @@ cargo run --locked -- seed-demos teacher@example.org   # locally
 schule-seed-demos teacher@example.org                  # on the VPS
 ```
 
-The command creates one draft per demo for that account, assigns the curriculum entry from `draft.json` and publishes it in the catalog under **schule.theadoc**. Running it again updates the existing drafts and catalog entries instead of adding new ones. This skips the agent and preview steps; a full run through them on staging stays possible by hand.
+The command creates one draft per demo for that account, assigns the curriculum entry from `draft.json` and publishes it in the catalog under **theadoc**. Running it again updates the existing drafts and catalog entries instead of adding new ones. This skips the agent and preview steps; a full run through them on staging stays possible by hand.

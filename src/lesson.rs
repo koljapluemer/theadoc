@@ -329,7 +329,7 @@ pub fn routes() -> Router<App> {
                 (
                     [(header::CONTENT_TYPE, "text/css; charset=utf-8")],
                     concat!(
-                        include_str!("../vendor/theadoc-brand/colors.css"),
+                        include_str!("../brand/out/colors.css"),
                         include_str!("../web/player.css")
                     ),
                 )

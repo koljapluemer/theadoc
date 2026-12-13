@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Consistent snapshots of the database, kept for 14 days.
+set -euo pipefail
+
+root=/var/backups/theadoc
+dest=$root/$(date -u +%Y-%m-%dT%H%MZ)
+install -d -m 0700 "$root" "$dest"
+
+snapshot() {
+    if [[ -f $1 ]]; then
+        sqlite3 "$1" ".backup '$dest/$(basename "$1")'"
+    fi
+}
+snapshot /var/lib/schule-theadoc/schule.sqlite3
+
+find "$root" -mindepth 1 -maxdepth 1 -type d -mtime +14 -exec rm -rf {} +

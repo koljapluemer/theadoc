@@ -1,7 +1,7 @@
-/* schule.theadoc · Werkstatt, Katalog und Anmeldung */
+/* theadoc · Werkstatt, Katalog und Anmeldung */
 
 /* ---------- Tokens ---------- */
-/* The shared theadoc palette (vendor/theadoc-brand/colors.css) is served
+/* The theadoc palette (brand/out/colors.css) is served
    ahead of this file; these tokens map onto it. */
 :root {
   color-scheme: light;

@@ -22,7 +22,7 @@ pub fn page(title: &str, body: &str, script: &str) -> Html<String> {
     Html(format!(
         r#"<!doctype html><html lang="de"><head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{title} · schule.theadoc</title>{icons}<script src="/origin.js"></script><link rel="stylesheet" href="/workshop.css"></head>
+    <title>{title} · theadoc</title>{icons}<script src="/origin.js"></script><link rel="stylesheet" href="/workshop.css"></head>
     <body>{body}{script}</body></html>"#
     ))
 }
@@ -239,7 +239,7 @@ pub fn routes() -> Router<App> {
                     [(header::CONTENT_TYPE, "text/css; charset=utf-8")],
                     // The shared palette first: workshop.css maps its tokens onto it.
                     concat!(
-                        include_str!("../vendor/theadoc-brand/colors.css"),
+                        include_str!("../brand/out/colors.css"),
                         include_str!("../web/workshop.css")
                     ),
                 )

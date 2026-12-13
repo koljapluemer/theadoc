@@ -46,7 +46,7 @@ struct Library {
 
 fn main() {
     println!("cargo:rerun-if-changed=web/workshop");
-    println!("cargo:rerun-if-changed=vendor/theadoc-brand");
+    println!("cargo:rerun-if-changed=brand/out");
     println!("cargo:rerun-if-changed=package-lock.json");
     if !Path::new("node_modules/.bin/esbuild").exists() {
         panic!(
